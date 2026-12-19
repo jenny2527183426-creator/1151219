@@ -1,165 +1,118 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="一個清新簡單的個人記帳小幫手，輕鬆掌握每月收支。"
-    />
-    <title>小日子記帳本</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <script defer src="js/storage.js"></script>
-    <script defer src="js/transactions.js"></script>
-    <script defer src="js/analysis.js"></script>
-    <script defer src="js/dashboard.js"></script>
-    <script defer src="js/app.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9f3">
+    <meta name="description" content="用可愛的互動單字卡，輕鬆學習西班牙語。">
+    <title>Hola! 西班牙語小學堂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/flashcards.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="小日子記帳本首頁">
-          <span class="brand-mark" aria-hidden="true">✿</span>
-          <span>小日子<span class="brand-light">記帳本</span></span>
+        <a class="brand" href="#" aria-label="Hola! 回到首頁">
+          <span class="brand-mark" aria-hidden="true">¡H!</span>
+          <span>hola<span class="brand-dot">.</span></span>
         </a>
-        <p class="topbar-note"><span class="sparkle" aria-hidden="true">✦</span> 把每一天過成喜歡的樣子</p>
+        <div class="header-note"><span class="sparkle" aria-hidden="true">✦</span> 每天一點點，西語更進步</div>
+        <div class="level-pill"><span aria-hidden="true">🌱</span> 西語新手村</div>
       </header>
 
       <main>
-        <section class="welcome-row" aria-labelledby="welcome-title">
-          <div>
-            <p class="eyebrow">YOUR LITTLE MONEY JOURNAL</p>
-            <h1 id="welcome-title">今天也要好好生活 <span aria-hidden="true">☁️</span></h1>
-            <p class="welcome-subtitle">記下每一筆，讓喜歡的生活慢慢累積。</p>
+        <section class="welcome" aria-labelledby="page-title">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE SPANISH SPACE</p>
+            <h1 id="page-title">¡Hola! <span>今天也來學西語吧</span> <span class="wave" aria-hidden="true">👋</span></h1>
+            <p class="welcome-subtitle">翻翻單字卡、玩個小測驗，讓西班牙文變成每天的小樂趣。</p>
           </div>
-          <div class="month-picker">
-            <button class="month-arrow" id="previous-month" type="button" aria-label="查看上個月">‹</button>
-            <span id="current-month" aria-live="polite"></span>
-            <button class="month-arrow" id="next-month" type="button" aria-label="查看下個月">›</button>
+          <div class="mascot" aria-hidden="true">
+            <span class="mascot-sun">☀️</span>
+            <span class="mascot-face">😊</span>
+            <span class="mascot-caption">¡Muy bien!</span>
           </div>
         </section>
 
-        <section class="summary-grid" aria-label="本月收支摘要">
-          <article class="summary-card income-card">
-            <div class="summary-top">
-              <span class="summary-icon income-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
-              </span>
-              <span class="summary-label">本月收入</span>
-              <span class="summary-dot income-dot" aria-hidden="true"></span>
-            </div>
-            <p class="summary-amount" id="monthly-income">$0</p>
-            <p class="summary-hint">每一份努力，都值得被記得</p>
-          </article>
-          <article class="summary-card expense-card">
-            <div class="summary-top">
-              <span class="summary-icon expense-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14m6-6-6 6-6-6" /></svg>
-              </span>
-              <span class="summary-label">本月支出</span>
-              <span class="summary-dot expense-dot" aria-hidden="true"></span>
-            </div>
-            <p class="summary-amount" id="monthly-expense">$0</p>
-            <p class="summary-hint">花在喜歡的事物上，也很值得</p>
-          </article>
-          <article class="summary-card balance-card">
-            <div class="summary-top">
-              <span class="summary-icon balance-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 17 9 12l3 3 8-8M14 7h6v6" /></svg>
-              </span>
-              <span class="summary-label">本月結餘</span>
-              <span class="summary-dot balance-dot" aria-hidden="true"></span>
-            </div>
-            <p class="summary-amount" id="monthly-balance">$0</p>
-            <p class="summary-hint">收入減去支出，看看存下多少</p>
-          </article>
-        </section>
-
-        <div class="content-grid">
-          <section class="panel form-panel" aria-labelledby="form-title">
-            <div class="section-heading">
+        <section class="learning-grid" aria-label="西班牙語學習區">
+          <article class="panel flashcard-panel" aria-labelledby="flashcard-heading">
+            <div class="panel-heading">
               <div>
-                <p class="eyebrow">ADD A NEW RECORD</p>
-                <h2 id="form-title">新增一筆</h2>
+                <p class="section-kicker">01 — LEARN</p>
+                <h2 id="flashcard-heading">今日單字卡 <span aria-hidden="true">🪄</span></h2>
               </div>
-              <span class="heading-flower" aria-hidden="true">✿</span>
+              <span class="counter" id="card-counter">01 <span>/</span> 12</span>
             </div>
 
-            <form id="transaction-form">
-              <fieldset class="type-switch">
-                <legend class="field-label">收支類型</legend>
-                <div class="type-options">
-                  <button class="type-option is-active" type="button" data-type="expense" aria-pressed="true">
-                    <span aria-hidden="true">↗</span> 支出
-                  </button>
-                  <button class="type-option" type="button" data-type="income" aria-pressed="false">
-                    <span aria-hidden="true">↙</span> 收入
-                  </button>
-                </div>
-              </fieldset>
-              <input id="transaction-type" name="type" type="hidden" value="expense" />
+            <div class="card-progress" aria-hidden="true"><span id="card-progress-bar"></span></div>
 
-              <label class="field-label" for="amount">金額</label>
-              <div class="amount-input-wrap">
-                <span aria-hidden="true">$</span>
-                <input id="amount" name="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="0" required />
-                <span class="currency-label">TWD</span>
-              </div>
-
-              <label class="field-label" for="category">分類</label>
-              <div class="select-wrap">
-                <select id="category" name="category" required></select>
-                <span aria-hidden="true">⌄</span>
-              </div>
-
-              <label class="field-label" for="note">備註 <span class="optional-label">選填</span></label>
-              <input class="text-input" id="note" name="note" type="text" maxlength="60" placeholder="例如：和朋友吃午餐" />
-
-              <label class="field-label" for="date">日期</label>
-              <input class="text-input date-input" id="date" name="date" type="date" required />
-
-              <button class="submit-button" type="submit">
-                <span aria-hidden="true">＋</span> 新增紀錄
+            <div class="flashcard-wrap">
+              <button class="flashcard" id="flashcard" type="button" aria-label="翻開單字卡查看中文意思">
+                <span class="card-face card-front">
+                  <span class="card-decoration decoration-one" aria-hidden="true">✳</span>
+                  <span class="card-decoration decoration-two" aria-hidden="true">✦</span>
+                  <span class="card-category" id="card-category">日常問候</span>
+                  <span class="word" id="card-word" lang="es">hola</span>
+                  <span class="pronunciation" id="card-pronunciation">/ˈo.la/</span>
+                  <span class="flip-hint"><span aria-hidden="true">↻</span> 點一下翻牌</span>
+                </span>
+                <span class="card-face card-back">
+                  <span class="card-back-label">中文意思是</span>
+                  <span class="translation" id="card-translation">你好</span>
+                  <span class="example" id="card-example">¡Hola! ¿Cómo estás?</span>
+                  <span class="example-translation" id="card-example-translation">你好！你最近好嗎？</span>
+                </span>
               </button>
-              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            </form>
-          </section>
+            </div>
 
-          <div class="right-column">
-            <section class="panel categories-panel" aria-labelledby="categories-title">
-              <div class="section-heading compact-heading">
-                <div>
-                  <p class="eyebrow">WHERE IT GOES</p>
-                  <h2 id="categories-title">支出分類</h2>
-                </div>
-                <span class="panel-caption" id="category-month-label"></span>
+            <div class="card-actions">
+              <button class="icon-button speech-button" id="speak-button" type="button" aria-label="播放西班牙語發音">
+                <span aria-hidden="true">🔊</span> 聽發音
+              </button>
+              <div class="card-navigation">
+                <button class="round-button" id="previous-card" type="button" aria-label="上一個單字">←</button>
+                <button class="round-button next-card" id="next-card" type="button" aria-label="下一個單字">→</button>
               </div>
-              <div id="category-breakdown" class="category-breakdown"></div>
-            </section>
+            </div>
+            <p class="card-tip"><span aria-hidden="true">💡</span> 小提示：點卡片翻面，再試著大聲唸出來！</p>
+          </article>
 
-            <section class="panel records-panel" aria-labelledby="records-title">
-              <div class="section-heading compact-heading">
-                <div>
-                  <p class="eyebrow">YOUR LITTLE MOMENTS</p>
-                  <h2 id="records-title">收支紀錄</h2>
-                </div>
-                <span class="record-count" id="record-count">0 筆</span>
+          <article class="panel quiz-panel" aria-labelledby="quiz-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">02 — PLAY</p>
+                <h2 id="quiz-heading">小小選擇題 <span aria-hidden="true">🧠</span></h2>
               </div>
-              <div id="transaction-list" class="transaction-list"></div>
-            </section>
-          </div>
-        </div>
+              <span class="quiz-sticker" aria-hidden="true">¡Vamos!</span>
+            </div>
+
+            <div class="quiz-content" id="quiz-content">
+              <p class="quiz-instruction">選出這個西班牙文的中文意思</p>
+              <div class="quiz-word-card">
+                <span class="quiz-word" id="quiz-word" lang="es">gracias</span>
+                <span class="quiz-word-sparkle" aria-hidden="true">✦</span>
+              </div>
+              <div class="answer-list" id="answer-list" role="group" aria-label="選擇中文答案"></div>
+              <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+              <div class="quiz-footer">
+                <div class="score-display"><span class="score-icon" aria-hidden="true">⭐</span><span>答對 <strong id="score">0</strong> 題</span></div>
+                <button class="next-question" id="next-question" type="button" disabled>下一題 <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="bottom-note" aria-label="學習鼓勵">
+          <span class="note-icon" aria-hidden="true">🌷</span>
+          <p>不用急著一次記住全部，<strong>每天進步一點點就很棒！</strong></p>
+          <span class="note-stars" aria-hidden="true">✦ ✧ ✦</span>
+        </section>
       </main>
 
-      <footer class="footer">
-        <span aria-hidden="true">♡</span> 用一點點記錄，照顧好每一個日常
-      </footer>
+      <footer class="footer">Made with <span aria-label="愛">♥</span> & un poquito de español</footer>
     </div>
   </body>
 </html>
