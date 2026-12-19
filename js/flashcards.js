@@ -39,6 +39,7 @@ function renderCard() {
   card.setAttribute("aria-label", `翻開單字卡：${item.word}`);
   cardCounter.innerHTML = `${String(cardIndex + 1).padStart(2, "0")} <span>/</span> ${vocabulary.length}`;
   cardProgress.style.width = `${((cardIndex + 1) / vocabulary.length) * 100}%`;
+  cardProgress.parentElement.setAttribute("aria-valuenow", String(cardIndex + 1));
   cardWord.textContent = item.word;
   cardPronunciation.textContent = item.pronunciation;
   cardCategory.textContent = item.category;
